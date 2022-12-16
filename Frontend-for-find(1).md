@@ -1,4 +1,4 @@
-Find files with YAD
+Find files with YAD  
 This is a graphical frontend for find(1) + grep(1) commands.
 
 Code:
