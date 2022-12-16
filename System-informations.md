@@ -78,5 +78,5 @@ yad --notebook --width=600 --height=450 --title="System info" --text="$TXT" --bu
     --tab="Battery" --tab="Sensors" --active-tab=${1:-1}
 ```
 
-Screenshot:
+Screenshot:  
 ![sysinfo](https://user-images.githubusercontent.com/26255515/208074333-a3fb0e01-44d5-4907-b1ac-e30cb18a88e6.png)
