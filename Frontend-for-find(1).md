@@ -25,8 +25,7 @@ function run_find
         ARGS="-regex '$1'"
     fi
     if [[ -n "$4" ]]; then
-        dt=$(echo "$4" | awk -F. '{printf "%s-%s-%s", $3, $2, $1}')
-        touch -d "$dt" $fts
+        touch -d "$4" $fts
         ARGS+=" -newer $fts"
     fi
     if [[ -n "$5" ]]; then
@@ -41,8 +40,9 @@ export -f run_find
 
 exec 3<> $fpipe
 
-yad --plug="$fkey" --tabnum=1 --form --field="Name" '*' --field="Use regex:chk" 'no' \
-    --field="Directory:dir" '' --field="Newer than:dt" '' \
+yad --plug="$fkey" --tabnum=1 --date-format="%Y-%m-%d" \
+    --form --field="Name" '*' --field="Use regex:chk" 'no' \
+    --field="Directory:dir" './' --field="Newer than:dt" '' \
     --field="Content" '' --field="yad-search:fbtn" "$find_cmd" &
 
 yad --plug="$fkey" --tabnum=2 --list --no-markup --dclick-action="xdg-open '%s'" \
